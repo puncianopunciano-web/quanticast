@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QuantiCast - Mangá Digital</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Barra de progresso */
+
+#progressBar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:4px;
+    background:#00aaff;
+    width:0%;
+    z-index:99999;
+}
+
+/* Cabeçalho */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:9999;
+
+    background:#000;
+    border-bottom:3px solid #00aaff;
+
+    text-align:center;
+    padding:15px;
+}
+
+header h1{
+    color:#00aaff;
+    font-size:2.3rem;
+}
+
+header p{
+    color:#ccc;
+    margin-top:5px;
+}
+
+/* Leitor */
+
+.reader{
+    width:98vw;
+    max-width:2200px;
+    margin:auto;
+    padding:10px;
+}
+
+/* Página */
+
+.page{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.page img{
+    width:auto;
+    max-width:100%;
+    height:auto;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 0 20px rgba(0,170,255,.25);
+
+    cursor:zoom-in;
+
+    transition:.3s;
+}
+
+.page img:hover{
+    transform:scale(1.01);
+}
+
+/* Rodapé */
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+
+    color:#aaa;
+
+    border-top:1px solid #333;
+}
+
+/* Botão topo */
+
+.btn-top{
+    position:fixed;
+
+    bottom:20px;
+    right:20px;
+
+    width:55px;
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#00aaff;
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px rgba(0,170,255,.5);
+
+    z-index:9999;
+}
+
+.btn-top:hover{
+    background:#0088cc;
+}
+
+/* Zoom */
+
+.zoomOverlay{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100vw;
+    height:100vh;
+
+    background:rgba(0,0,0,.95);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:99999;
+}
+
+.zoomOverlay img{
+    max-width:95vw;
+    max-height:95vh;
+    cursor:zoom-out;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+header h1{
+    font-size:1.8rem;
+}
+
+header p{
+    font-size:.9rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+
+<header>
+    <h1>QUANTICAST</h1>
+    <p>Mangá Educacional • Ciência, Consciência e Verdade</p>
+</header>
+
+<div class="reader">
+
+    <!-- CAPA -->
+    <section class="page">
+        <img src="https://i.ibb.co/tT08v62T/01.png" alt="Capa">
+    </section>
+
+    <!-- CENA 1 -->
+    <section class="page">
+        <img src="https://i.ibb.co/WvZjFvPC/1.png" alt="Cena 1">
+    </section>
+
+    <!-- CENA 2 -->
+    <section class="page">
+        <img src="https://i.ibb.co/Hp7gCbgm/2a.png" alt="Cena 2">
+    </section>
+
+    <!-- CENA 3 -->
+    <section class="page">
+        <img src="https://i.ibb.co/Rk7F3QS3/3.png" alt="Cena 3">
+    </section>
+
+    <!-- CENA 4 -->
+    <section class="page">
+        <img src="https://i.ibb.co/RTYmPt3f/4a.png" alt="Cena 4">
+    </section>
+
+    <!-- CENA 5 -->
+    <section class="page">
+        <img src="https://i.ibb.co/VYMcKVcZ/5.png" alt="Cena 5">
+    </section>
+
+    <!-- CENA 6 -->
+    <section class="page">
+        <img src="https://i.ibb.co/5xF8MtML/6a.png" alt="Cena 6">
+    </section>
+
+    <!-- FINAL -->
+    <section class="page">
+        <img src="https://i.ibb.co/HT1hLYmf/ultima.png" alt="Final">
+    </section>
+
+</div>
+
+<footer>
+
+<h2>QuantiCast</h2>
+
+<br>
+
+<p>
+"A ciência não é um conjunto de respostas —
+é um método para fazer as perguntas certas."
+</p>
+
+<br>
+
+<p>
+Desconfiar é bom.
+Verificar é melhor.
+</p>
+
+</footer>
+
+<button
+class="btn-top"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+↑
+</button>
+
+<script>
+
+/* Barra de progresso */
+
+window.addEventListener('scroll',()=>{
+
+const winScroll =
+document.documentElement.scrollTop;
+
+const height =
+document.documentElement.scrollHeight -
+document.documentElement.clientHeight;
+
+const scrolled =
+(winScroll / height) * 100;
+
+document.getElementById("progressBar")
+.style.width = scrolled + "%";
+
+});
+
+/* Zoom */
+
+document.querySelectorAll('.page img')
+.forEach(img=>{
+
+img.addEventListener('click',()=>{
+
+const overlay =
+document.createElement('div');
+
+overlay.className =
+'zoomOverlay';
+
+const zoomImg =
+document.createElement('img');
+
+zoomImg.src = img.src;
+
+overlay.appendChild(zoomImg);
+
+overlay.onclick =
+()=> overlay.remove();
+
+document.body.appendChild(overlay);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
